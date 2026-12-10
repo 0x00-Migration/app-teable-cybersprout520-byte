@@ -63,12 +63,15 @@ All mutable data is under `ACDE_APP_DATA`: PostgreSQL data, Redis data, uploads 
 
 ## New features
 
-None. This submission focuses on a complete, persistent migration of the required core features.
+- **Dopame window integration:** the File menu can open another Teable window or close the current window. Windows share the same PostgreSQL data and SockJS realtime stream.
+- **Manager actions:** thirteen `acde:actions` cover account access, base/table discovery, table creation, record CRUD, formulas, relations, rollups, CSV import, kanban views and opening a table in a new window.
+- **Automated bridge check:** `bun run test:bridge` exercises table creation, record lookup, CSV parsing/import and kanban creation without starting the full runtime.
 
 ## Manager AI
 
 - **Operable:** the upstream UI uses named form fields, buttons, links, tables and dialogs. The gateway health state is exposed as text.
-- **Callable:** no `acde:actions` functions are declared in this submission; the manager operates the app through its accessible UI controls.
+- **Callable:** the app declares `list_tables`, `create_table`, `add_records`, `update_records`, `find_records`, `add_formula`, `link_tables`, `add_rollup`, `import_csv`, `add_kanban`, `open_window`, `sign_up` and `sign_in`.
+- **Window automation:** `open_window` opens the requested table/view in a second window; both windows stay synchronized through Teable's realtime transport.
 
 ## AI tools
 

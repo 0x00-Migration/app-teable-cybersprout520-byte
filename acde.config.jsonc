@@ -9,7 +9,118 @@
   "size": [1440, 900],
   "multiple": true,
   "heapMb": 8192,
-  "capabilities": {},
+  "capabilities": { "open": ["teable"] },
+  "actions": [
+    {
+      "name": "list_tables",
+      "description": "List bases, tables, fields and views.",
+      "inputSchema": { "type": "object", "properties": { "base": { "type": "string" } } },
+      "annotations": { "readOnly": true }
+    },
+    {
+      "name": "create_table",
+      "description": "Create a table with typed fields and optional records.",
+      "inputSchema": {
+        "type": "object", "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "fields": { "type": "array", "items": { "type": "object" } },
+          "records": { "type": "array", "items": { "type": "object" } },
+          "base": { "type": "string" }
+        }
+      }
+    },
+    {
+      "name": "add_records",
+      "description": "Add records to a table by field name.",
+      "inputSchema": {
+        "type": "object", "required": ["table", "records"],
+        "properties": { "table": { "type": "string" }, "records": { "type": "array", "items": { "type": "object" } }, "base": { "type": "string" } }
+      }
+    },
+    {
+      "name": "update_records",
+      "description": "Update up to 100 records matching all conditions.",
+      "inputSchema": {
+        "type": "object", "required": ["table", "where", "set"],
+        "properties": { "table": { "type": "string" }, "where": { "type": "array", "items": { "type": "object" } }, "set": { "type": "object" }, "base": { "type": "string" } }
+      }
+    },
+    {
+      "name": "find_records",
+      "description": "Read records with optional filtering, sorting and limit.",
+      "inputSchema": {
+        "type": "object", "required": ["table"],
+        "properties": { "table": { "type": "string" }, "where": { "type": "array", "items": { "type": "object" } }, "sortBy": { "type": "string" }, "descending": { "type": "boolean" }, "limit": { "type": "integer" }, "base": { "type": "string" } }
+      },
+      "annotations": { "readOnly": true }
+    },
+    {
+      "name": "add_formula",
+      "description": "Add a formula field using {Field name} references.",
+      "inputSchema": {
+        "type": "object", "required": ["table", "name", "expression"],
+        "properties": { "table": { "type": "string" }, "name": { "type": "string" }, "expression": { "type": "string" }, "base": { "type": "string" } }
+      }
+    },
+    {
+      "name": "link_tables",
+      "description": "Add a relationship field between two tables.",
+      "inputSchema": {
+        "type": "object", "required": ["table", "to"],
+        "properties": { "table": { "type": "string" }, "to": { "type": "string" }, "name": { "type": "string" }, "many": { "type": "boolean" }, "base": { "type": "string" } }
+      }
+    },
+    {
+      "name": "add_rollup",
+      "description": "Add a rollup over records linked through a link field.",
+      "inputSchema": {
+        "type": "object", "required": ["table", "link", "field"],
+        "properties": { "table": { "type": "string" }, "link": { "type": "string" }, "field": { "type": "string" }, "function": { "type": "string" }, "name": { "type": "string" }, "base": { "type": "string" } }
+      }
+    },
+    {
+      "name": "import_csv",
+      "description": "Import CSV text as a new table.",
+      "inputSchema": {
+        "type": "object", "required": ["csv"],
+        "properties": { "csv": { "type": "string" }, "name": { "type": "string" }, "base": { "type": "string" } }
+      },
+      "annotations": { "longRunning": true }
+    },
+    {
+      "name": "add_kanban",
+      "description": "Add a kanban view grouped by a select or text field.",
+      "inputSchema": {
+        "type": "object", "required": ["table", "groupBy"],
+        "properties": { "table": { "type": "string" }, "groupBy": { "type": "string" }, "name": { "type": "string" }, "base": { "type": "string" } }
+      }
+    },
+    {
+      "name": "open_window",
+      "description": "Open another Teable window, optionally on a table and view.",
+      "inputSchema": {
+        "type": "object",
+        "properties": { "table": { "type": "string" }, "view": { "type": "string" }, "base": { "type": "string" } }
+      }
+    },
+    {
+      "name": "sign_up",
+      "description": "Create a local Teable account and sign this window in.",
+      "inputSchema": {
+        "type": "object", "required": ["email", "password"],
+        "properties": { "email": { "type": "string" }, "password": { "type": "string" } }
+      }
+    },
+    {
+      "name": "sign_in",
+      "description": "Sign this window in to an existing local account.",
+      "inputSchema": {
+        "type": "object", "required": ["email", "password"],
+        "properties": { "email": { "type": "string" }, "password": { "type": "string" } }
+      }
+    }
+  ],
   "optional": [],
   "services": [],
   "requests": [],
