@@ -85,4 +85,6 @@ acdev check --platform linux
 acdev build
 ```
 
+For a one-command local install after cloning, run `sh install.sh`.
+
 The package targets Linux x86_64. Email delivery is not configured; registration uses email and password without email verification.
